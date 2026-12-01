@@ -54,6 +54,10 @@ def update_data():
                 print("Harga harus berupa angka valid dan tidak negatif.")
                 continue
 
+            if harga_baru < 1000:
+                print("Harga minimal 1000.")
+                continue
+
             minuman[indeks][1] = (
                 int(harga_baru) if harga_baru.is_integer() else harga_baru
             )
