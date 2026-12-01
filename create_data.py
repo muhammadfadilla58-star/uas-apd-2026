@@ -11,8 +11,17 @@ def tambah_data(produk, harga, stok):
     nama_minuman = set()
     for minuman in daftar_minuman["minuman"]:
         nama_minuman.add(minuman[0].lower().strip())
-    print(nama_minuman)
-    if produk == "" or harga == "" or stok == "":
+    tersedia = minuman[2] > 0
+    if tersedia:
+        print("Stok Tersedia!")
+        return tersedia
+    elif not tersedia:
+        print("Stok Habis!")
+        return tersedia
+        
+    if produk == "0":
+        return daftar_minuman
+    elif produk == "" or harga == "" or stok == "":
         print("Isi Tidak Boleh Kosong!")
         input("Tekan Enter Untuk Kembali...")
         return
