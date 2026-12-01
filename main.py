@@ -103,10 +103,7 @@ def jalankan_admin():
         tampilkan_daftar_minuman()
         pilihan = menu_admin()
         if pilihan == "Tambah Daftar Minuman Baru":
-            print("Ketik 0 Untuk Kembali Ke Menu")
             produk = input("Tambahkan Daftar Minuman: ").strip()
-            if produk == "0":
-                continue
             harga = input("Tambahkan Harga: ")
             stok = input("Tambahkan Stok: ")
             tambah_data(produk, harga, stok)
@@ -115,10 +112,7 @@ def jalankan_admin():
         elif pilihan == "Update Barang":
             update_data()
         elif pilihan == "Hapus Daftar Minuman":
-            print("Ketik 0 Untuk Kembali Ke Menu")
             hapus = input("Data Mana yang Ingin Anda Hapus: ")
-            if hapus == "0":
-                continue
             hapus_data(hapus)
         elif pilihan == "Exit":
             print("Terima kasih!")
