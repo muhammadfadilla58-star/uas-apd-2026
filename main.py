@@ -6,9 +6,11 @@ from update_data import update_data
 from read_data import baca_data
 from delete_data import hapus_data
 
+
 akun = {
     "akun": []
 }
+role_valid = ("admin", "pengguna")
 
 
 def bersihkan_layar():
@@ -50,7 +52,7 @@ def menu_pengguna():
         inquirer.List(
             "menu",
             message="Pilih Menu",
-            choices=["Tampilkan Daftar Minuman", "Exit"],
+            choices=["Beli Minuman", "Tampilkan Daftar Minuman", "Exit"],
         )
     ]
     jawaban = inquirer.prompt(pertanyaan)
@@ -76,7 +78,7 @@ def registrasi():
         input("Tekan Enter Untuk Kembali...")
         return
 
-    if role not in ("admin", "pengguna"):
+    if role not in role_valid:
         print("Role Hanya Boleh 'admin' atau 'pengguna'!")
         input("Tekan Enter Untuk Kembali...")
         return

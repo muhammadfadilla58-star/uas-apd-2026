@@ -8,8 +8,16 @@ daftar_minuman = {
 ]
 }
 def tambah_data(produk, harga, stok):
+    nama_minuman = set()
+    for minuman in daftar_minuman["minuman"]:
+        nama_minuman.add(minuman[0].lower().strip())
+    print(nama_minuman)
     if produk == "" or harga == "" or stok == "":
         print("Isi Tidak Boleh Kosong!")
+        input("Tekan Enter Untuk Kembali...")
+        return
+    elif produk in nama_minuman:
+        print("Produk Tersebut Sudah Ada!")
         input("Tekan Enter Untuk Kembali...")
         return
     try:

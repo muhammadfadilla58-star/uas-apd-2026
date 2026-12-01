@@ -24,13 +24,16 @@ def baca_data():
 
     print("\n=======DAFTAR MINUMAN=======")
     tabel = PrettyTable()
-    tabel.field_names = ["Nama Minuman", "Harga", "Stok"]
+    no = 1
+    tabel.field_names = ["No", "Nama Minuman", "Harga", "Stok"]
     for minuman in minuman_list:
         tabel.add_row([
+            no,
             minuman[0],
             minuman[1],
             minuman[2]
         ])
+        no += 1
     tabel.align["Nama Minuman"] = "l"
     print(tabel)
     input("Tekan Enter Untuk Kembali...")
