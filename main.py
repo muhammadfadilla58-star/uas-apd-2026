@@ -52,7 +52,7 @@ def menu_pengguna():
         inquirer.List(
             "menu",
             message="Pilih Menu",
-            choices=["Beli Minuman", "Tampilkan Daftar Minuman", "Exit"],
+            choices=["Tampilkan Daftar Minuman", "Exit"],
         )
     ]
     jawaban = inquirer.prompt(pertanyaan)
