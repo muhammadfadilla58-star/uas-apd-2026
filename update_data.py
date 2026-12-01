@@ -5,24 +5,26 @@ from create_data import daftar_minuman
 
 def update_data():
     minuman = daftar_minuman["minuman"]
+    input_non_angka = 0
 
     while True:
         print("Apa yang Ingin Anda Update?")
         print("1. Harga Barang")
         print("2. Stok Barang")
-        print("3. Kembali")
 
         try:
             pilihan = int(input("Masukkan Pilihan Anda: "))
         except ValueError:
             print("Pilihan harus berupa angka.")
+            input_non_angka += 1
+            if input_non_angka >= 3:
+                print("Terlalu banyak input tidak valid. Kembali ke menu admin.")
+                return daftar_minuman
             continue
 
-        if pilihan == 3:
-            return daftar_minuman
         if pilihan in (1, 2):
             break
-        print("Pilihan tidak valid. Pilih 1, 2, atau 3.")
+        print("Pilihan tidak valid. Pilih 1 atau 2.")
 
     if not minuman:
         print("Daftar minuman kosong; tidak ada data untuk diperbarui.")
