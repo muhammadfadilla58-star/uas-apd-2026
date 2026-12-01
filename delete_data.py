@@ -16,3 +16,4 @@ def hapus_data(hapus):
         except ValueError:
             print("Hanya Menerima Input Angka!")
             input("Tekan Enter Untuk Kembali...")
+            break

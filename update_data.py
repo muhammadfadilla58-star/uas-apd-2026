@@ -35,6 +35,7 @@ def update_data():
             )
         except ValueError:
             print("Indeks harus berupa angka.")
+            input("Tekan Enter Untuk Kembali...")
             continue
 
         if 1 <= nomor_urut <= len(minuman):
@@ -48,6 +49,7 @@ def update_data():
                 harga_baru = float(input("Masukkan Harga Baru: "))
             except ValueError:
                 print("Harga harus berupa angka.")
+                input("Tekan Enter Untuk Kembali...")
                 continue
 
             if not isfinite(harga_baru) or harga_baru < 0:
@@ -58,6 +60,7 @@ def update_data():
                 int(harga_baru) if harga_baru.is_integer() else harga_baru
             )
             print("Harga Baru Berhasil Ditambahkan!")
+            input("Tekan Enter Untuk Kembali...")
             break
     else:
         while True:
@@ -69,10 +72,12 @@ def update_data():
 
             if stok_baru < 0:
                 print("Stok tidak boleh negatif.")
+                input("Tekan Enter Untuk Kembali...")
                 continue
 
             minuman[indeks][2] = stok_baru
             print("Stok Baru Berhasil Ditambahkan!")
+            input("Tekan Enter Untuk Kembali...")
             break
 
     return daftar_minuman
