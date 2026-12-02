@@ -23,24 +23,18 @@ def baca_data():
         minuman_list = sorted(minuman_list, key=lambda minuman: minuman[1], reverse=True)
 
     print("\n=======DAFTAR MINUMAN=======")
-    nama_minuman = set()
-    for minuman in daftar_minuman["minuman"]:
-        nama_minuman.add(minuman[0].lower().strip())
-        tersedia = minuman[2] > 0
-    if tersedia:
-        print("Stok Tersedia!")
-    elif not tersedia:
-        print("Stok Habis!")
     tabel = PrettyTable()
     no = 1
     tabel.field_names = ["No", "Nama Minuman", "Harga", "Stok", "Status"]
     for minuman in minuman_list:
+        stok_tersedia = minuman[2] > 0
+        status_stok = "Stok Tersedia" if stok_tersedia else "Stok Habis"
         tabel.add_row([
             no,
             minuman[0],
             minuman[1],
             minuman[2],
-            tersedia
+            status_stok
         ])
         no += 1
     tabel.align["Nama Minuman"] = "l"
