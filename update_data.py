@@ -1,5 +1,3 @@
-from math import isfinite
-
 from create_data import daftar_minuman
 
 
@@ -52,7 +50,11 @@ def update_data():
                 input("Tekan Enter Untuk Kembali...")
                 continue
 
-            if not isfinite(harga_baru) or harga_baru < 0:
+            if (
+                harga_baru != harga_baru
+                or harga_baru == float("inf")
+                or harga_baru < 0
+            ):
                 print("Harga harus berupa angka valid dan tidak negatif.")
                 continue
 
